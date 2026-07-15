@@ -4,7 +4,7 @@ import AdminSidebar from "../components/Admin/AdminSidebar";
 import AdminHeader from "../components/Admin/AdminHeader";
 import ProjectForm from "../components/ProjectForm/ProjectForm";
 import ProjectTable from "../components/ProjectTable/ProjectTable";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 
 function ProjectsAdmin() {
   const [projects, setProjects] = useState([]);
@@ -13,7 +13,7 @@ function ProjectsAdmin() {
 
   const loadProjects = () => {
     setLoading(true);
-    api.get("/projects")
+    adminApi.get("/projects")
       .then((res) => setProjects(res.data.data))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -31,7 +31,7 @@ function ProjectsAdmin() {
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer ce projet ?")) return;
     try {
-      await api.delete(`/projects/${id}`);
+      await adminApi.delete(`/projects/${id}`);
       loadProjects();
     } catch (err) {
       console.error(err);
@@ -40,7 +40,7 @@ function ProjectsAdmin() {
 
   const handleToggle = async (id) => {
     try {
-      await api.patch(`/projects/${id}/toggle`);
+      await adminApi.patch(`/projects/${id}/toggle`);
       loadProjects();
     } catch (err) {
       console.error(err);

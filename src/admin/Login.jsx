@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 import logo from "../assets/logo.jpeg";
 
 function Login() {
@@ -17,7 +17,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const res = await api.post("/login", { email, password });
+      const res = await adminApi.post("/login", { email, password });
 
       localStorage.setItem("adminToken", res.data.token);
       localStorage.setItem("adminUser", JSON.stringify(res.data.user));

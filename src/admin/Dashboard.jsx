@@ -3,7 +3,7 @@ import { Package, Building2, Newspaper, FileText } from "lucide-react";
 
 import AdminSidebar from "../components/Admin/AdminSidebar";
 import AdminHeader from "../components/Admin/AdminHeader";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 
 const STATUS_STYLES = {
   new: { label: "Nouveau", className: "bg-red-100 text-red-700" },
@@ -26,10 +26,10 @@ function Dashboard() {
     const loadStats = async () => {
       try {
         const [productsRes, projectsRes, blogsRes, quotesRes] = await Promise.all([
-          api.get("/products"),
-          api.get("/projects"),
-          api.get("/blogs"),
-          api.get("/quotes"),
+          adminApi.get("/products"),
+          adminApi.get("/projects"),
+          adminApi.get("/blogs"),
+          adminApi.get("/quotes"),
         ]);
 
         const quotes = quotesRes.data.data;

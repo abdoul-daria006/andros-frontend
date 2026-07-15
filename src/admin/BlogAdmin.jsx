@@ -4,7 +4,7 @@ import AdminSidebar from "../components/Admin/AdminSidebar";
 import AdminHeader from "../components/Admin/AdminHeader";
 import BlogForm from "../components/BlogForm/BlogForm";
 import BlogTable from "../components/BlogTable/BlogTable";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 
 function BlogAdmin() {
   const [blogs, setBlogs] = useState([]);
@@ -13,7 +13,7 @@ function BlogAdmin() {
 
   const loadBlogs = () => {
     setLoading(true);
-    api.get("/blogs")
+    adminApi.get("/blogs")
       .then((res) => setBlogs(res.data.data))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -31,7 +31,7 @@ function BlogAdmin() {
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer cet article ?")) return;
     try {
-      await api.delete(`/blogs/${id}`);
+      await adminApi.delete(`/blogs/${id}`);
       loadBlogs();
     } catch (err) {
       console.error(err);
@@ -40,7 +40,7 @@ function BlogAdmin() {
 
   const handleToggle = async (id) => {
     try {
-      await api.patch(`/blogs/${id}/toggle`);
+      await adminApi.patch(`/blogs/${id}/toggle`);
       loadBlogs();
     } catch (err) {
       console.error(err);

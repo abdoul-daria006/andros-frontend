@@ -4,7 +4,7 @@ import AdminSidebar from "../components/Admin/AdminSidebar";
 import AdminHeader from "../components/Admin/AdminHeader";
 import ProductForm from "../components/ProductForm/ProductForm";
 import ProductTable from "../components/ProductTable/ProductTable";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 
 function ProductsAdmin() {
   const [products, setProducts] = useState([]);
@@ -13,7 +13,7 @@ function ProductsAdmin() {
 
   const loadProducts = () => {
     setLoading(true);
-    api.get("/products")
+    adminApi.get("/products")
       .then((res) => setProducts(res.data.data))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -31,7 +31,7 @@ function ProductsAdmin() {
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer ce produit ?")) return;
     try {
-      await api.delete(`/products/${id}`);
+      await adminApi.delete(`/products/${id}`);
       loadProducts();
     } catch (err) {
       console.error(err);
@@ -41,7 +41,7 @@ function ProductsAdmin() {
 
   const handleToggle = async (id) => {
   try {
-    await api.patch(`/products/${id}/toggle`);
+    await adminApi.patch(`/products/${id}/toggle`);
     loadProducts();
   } catch (err) {
     console.error(err);

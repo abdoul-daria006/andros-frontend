@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import AdminSidebar from "../components/Admin/AdminSidebar";
 import AdminHeader from "../components/Admin/AdminHeader";
-import api from "../api/axios";
+import adminApi from "../api/adminAxios";
 
 const STATUS_LABELS = {
   new: { label: "Nouveau", color: "bg-red-500" },
@@ -16,7 +16,7 @@ function QuotesAdmin() {
 
   const loadQuotes = () => {
     setLoading(true);
-    api.get("/quotes")
+    adminApi.get("/quotes")
       .then((res) => setQuotes(res.data.data))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -29,7 +29,7 @@ function QuotesAdmin() {
   const deleteQuote = async (id) => {
     if (!window.confirm("Supprimer cette demande ?")) return;
     try {
-      await api.delete(`/quotes/${id}`);
+      await adminApi.delete(`/quotes/${id}`);
       loadQuotes();
     } catch (err) {
       console.error(err);
