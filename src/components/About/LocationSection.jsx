@@ -14,9 +14,18 @@ function LocationSection() {
             Casablanca, Maroc
           </p>
 
-          <p className="text-gray-600 mt-3">
-            Carte Google Maps à intégrer plus tard.
-          </p>
+          <div className="mt-6">
+            <iframe
+              title="MA Industry Location"
+              src="https://maps.google.com/maps?q=MOHAMMEDIA%20PARC%20PLAZA%20C%2C%20Maroc&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              className="
+                w-full
+                h-[400px]
+                rounded-xl
+                shadow-md
+              "
+            />
+          </div>
 
         </div>
 
